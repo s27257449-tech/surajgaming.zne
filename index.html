@@ -1,0 +1,50 @@
+[11:45 am, 28/12/2025] Shankar store: <h2>Simple Runner Game</h2>
+<canvas id="runGame1" width="400" height="200" style="border:1px solid black;"></canvas>
+<script>
+const canvas1 = document.getElementById("runGame1");
+const ctx1 = canvas1.getContext("2d");
+let player1 = {x:20,y:150,width:20,height:20};
+let obstacle1 = {x:400,y:150,width:20,height:20};
+let vy1=0;
+let gravity=1;
+
+document.addEventListener("keydown",function(e){if(e.key===" ") vy1=-15;});
+
+function draw1(){
+  ctx1.clearRect(0,0,canvas1.width,canvas1.height);
+  // player
+  vy1+=gravity;
+  player1.y+=vy1;
+  if(player1.y>180) player1.y=180,vy1=0;
+  ctx1.fillStyle="blue"; ctx1.fillRect(player1.x,player1.y,player1.width,player1.height);
+  // obstacle
+  obstacle1.x-=5;
+  if(obstacle1.x<0) obstacle1.x=400;
+  ctx1.fillStyle="red"; ctx1.fill…
+[11:45 am, 28/12/2025] Shankar store: <h2>Runner with Score</h2>
+<canvas id="runGame2" width="400" height="200" style="border:1px solid black;"></canvas>
+<script>
+const canvas2 = document.getElementById("runGame2");
+const ctx2 = canvas2.getContext("2d");
+let player2={x:20,y:150,w:20,h:20},vy2=0,gravity2=1;
+let obstacles2=[{x:400,y:150,w:20,h:20}];
+let score2=0;
+document.addEventListener("keydown",e=>{if(e.key===" ") vy2=-15;});
+
+function draw2(){
+  ctx2.clearRect(0,0,canvas2.width,canvas2.height);
+  vy2+=gravity2; player2.y+=vy2; if(player2.y>180) player2.y=180,vy2=0;
+  ctx2.fillStyle="green"; ctx2.fillRect(player2.x,player2.y,player2.w,player2.h);
+  obstacles2.forEach(o=>{
+    o.x-=5;
+    if(o.x<0){ o.x=400; score2++; }
+    ctx2.fillStyle="red"; ctx2.fillRect(o.x,o.y,o.w,o.h);
+    if(player2.x<o.x+o.w && player2.x+player2.w>o.x && player2.y<o.y+o.h && player2.y+player2.h>o.y){
+      alert("Game Over! Score: "+score2); score2=0; player2.y=150; o.x=400; vy2=0;
+    }
+  });
+  ctx2.fillStyle="black"; ctx2.fillText("Score: "+score2,10,20);
+  requestAnimationFrame(draw2);
+}
+draw2();
+</script>
